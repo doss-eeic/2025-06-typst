@@ -51,7 +51,7 @@ use crate::foundations::{
     NoneValue, Packed, PlainText, Regex, Repr, Resolve, Scope, Set, Smart, StyleChain,
     cast, dict, elem,
 };
-use crate::layout::{Abs, Axis, Dir, Em, Length, Ratio, Rel};
+use crate::layout::{Abs, Dir, Em, Length, Ratio, Rel};
 use crate::math::{EquationElem, MathSize};
 use crate::visualize::{Color, Paint, RelativeTo, Stroke};
 
@@ -1198,10 +1198,7 @@ impl TryInto<HorizontalFontMetric> for LeftEdgeMetric {
     type Error = ();
 
     fn try_into(self) -> Result<HorizontalFontMetric, Self::Error> {
-        match self {
-            Self::Ideographic => Ok(HorizontalFontMetric::Ideographic),
-            _ => Err(()),
-        }
+        Ok(HorizontalFontMetric::Ideographic)
     }
 }
 
@@ -1235,10 +1232,7 @@ impl TryInto<HorizontalFontMetric> for RightEdgeMetric {
     type Error = ();
 
     fn try_into(self) -> Result<HorizontalFontMetric, Self::Error> {
-        match self {
-            Self::Ideographic => Ok(HorizontalFontMetric::Ideographic),
-            _ => Err(()),
-        }
+        Ok(HorizontalFontMetric::Ideographic)
     }
 }
 

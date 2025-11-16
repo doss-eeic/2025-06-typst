@@ -507,7 +507,6 @@ impl<'a> ShapedText<'a> {
         self.glyphs.iter().map(|g| g.dir_advance(self.dir).at(g.size)).sum()
     }
 
-    // TODO: measure needs more working, and comments should be edited.
     /// Measure the min and max extent of this text in the cross axis.
     pub fn measure(&self, engine: &Engine) -> (Abs, Abs) {
         let mut top = Abs::zero();

@@ -20,7 +20,8 @@ use self::book::find_name;
 use crate::foundations::{Bytes, Cast};
 use crate::layout::{Abs, Em, Frame};
 use crate::text::{
-    BottomEdge, DEFAULT_SUBSCRIPT_METRICS, DEFAULT_SUPERSCRIPT_METRICS, TopEdge, LeftEdge, RightEdge,
+    BottomEdge, DEFAULT_SUBSCRIPT_METRICS, DEFAULT_SUPERSCRIPT_METRICS, LeftEdge,
+    RightEdge, TopEdge,
 };
 
 /// An OpenType font.
@@ -670,4 +671,3 @@ pub enum TextEdgeBounds<'a> {
     /// Use the dimension of the given frame for the bounds.
     Frame(&'a Frame),
 }
-
