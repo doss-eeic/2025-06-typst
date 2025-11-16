@@ -246,9 +246,10 @@ impl<'a, 'b> Distributor<'a, 'b, '_, '_, '_> {
             return Err(Stop::Finish(false));
         }
 
-        // If the line's need does not fit into the current region on the
-        // primary axis, but does fit into the next region on that axis,
-        // finish the region.
+        // If the line's need, which includes its own length and that of
+        // following lines grouped by widow/orphan prevention, does not fit into
+        // the current region, but does fit into the next region, finish the
+        // region.
         if !cross_len.fits(line.need)
             && self
                 .regions
