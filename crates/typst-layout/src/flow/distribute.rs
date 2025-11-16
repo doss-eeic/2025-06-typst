@@ -576,13 +576,14 @@ impl<'a, 'b> Distributor<'a, 'b, '_, '_, '_> {
                     let length = v.share(frs, fr_space);
                     if let Some(single) = single {
                         let frame = fr_frames.next().unwrap();
-                        // let x = single.align.x.position(size.x - frame.width());
-                        // let pos = Point::new(x, offset);
                         let flow_offset = flow_alignment(single.align).position(
                             size.axis_length(self.axis) - frame.axis_length(self.axis),
                         );
-                        let pos =
-                            self.axis.consider_axis(Point::new, flow_offset, offset);
+                        let pos = self.axis.consider_axis(
+                            Point::new,
+                            flow_offset,
+                            consider_axis(offset),
+                        );
                         output.push_frame(pos, frame);
                     }
                     offset += length;
@@ -604,11 +605,7 @@ impl<'a, 'b> Distributor<'a, 'b, '_, '_, '_> {
                     output.push_frame(pos, frame);
                 }
                 Item::Placed(frame, placed) => {
-                    // let x = placed.align_x.position(size.x - frame.width());
-                    // let y = match placed.align_y.unwrap_or_default() {
-                    //     Some(align) => align.position(size.y - frame.height()),
-                    //     _ => offset + ruler.position(free),
-                    // };
+                    // TODO: support vertical text direction
                     let x = placed.align_x.position(size.x - frame.width());
                     let y = match placed.align_y.unwrap_or_default() {
                         Some(align) => align.position(size.y - frame.height()),
