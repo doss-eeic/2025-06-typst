@@ -726,15 +726,6 @@ impl FixedAlignment {
             Self::End => Self::Start,
         }
     }
-
-    // /// Inverses the alignment if the text direction is vertical.
-    // /// Assumes RTL when the text direction is vertical.
-    // pub const fn consider_axis(self, axis: Axis) -> Self {
-    //     match axis {
-    //         Axis::X => self,
-    //         Axis::Y => self.inv(),
-    //     }
-    // }
 }
 
 impl From<Side> for FixedAlignment {
