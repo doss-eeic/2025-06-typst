@@ -611,10 +611,11 @@ pub fn commit(
         remaining = Abs::zero();
     }
 
-    let size =
-        p.config
-            .dir
-            .consider_dir(Size::new, length, cross_axis_min + cross_axis_max);
+    let size = p.config.dir.axis().consider_axis(
+        Size::new,
+        length,
+        cross_axis_min + cross_axis_max,
+    );
     let mut output = Frame::soft(size);
     output.set_baseline(cross_axis_min);
     // if matches!(p.config.dir, Dir::LTR | Dir::RTL) {
@@ -653,7 +654,7 @@ pub fn commit(
         // };
         // output.push_frame(Point::new(x, y), frame);
         output.push_frame(
-            p.config.dir.consider_dir(
+            p.config.dir.axis().consider_axis(
                 Point::new,
                 offset + p.config.align.position(remaining),
                 cross_axis_min - frame.baseline(),

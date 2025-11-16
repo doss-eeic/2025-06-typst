@@ -136,6 +136,16 @@ impl Regions<'_> {
         let last = self.last.iter().cycle();
         first.chain(backlog.chain(last).map(|&h| Size::new(self.size.x, h)))
     }
+
+    // /// The length along the axis
+    // pub fn axis_length(&self, axis: Axis) -> Abs {
+    //     self.size.axis_length(axis)
+    // }
+
+    // /// Adds amount to the length along the axis
+    // pub fn axis_length_add(&mut self, axis: Axis, amount: Abs) {
+    //     self.size.axis_length_add(axis, amount);
+    // }
 }
 
 impl Debug for Regions<'_> {

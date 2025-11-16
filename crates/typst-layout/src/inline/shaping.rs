@@ -350,7 +350,7 @@ impl<'a> ShapedText<'a> {
         // If the text direction is horizontal, (cross_axis_min, cross_axis_max) is (top, bottom)
         // If the text direction is vertical, (cross_axis_min, cross_axis_max) is (left, right)
         let (cross_axis_min, cross_axis_max) = self.measure(engine);
-        let size = self.dir.consider_dir(
+        let size = self.dir.axis().consider_axis(
             Size::new,
             self.length(),
             cross_axis_min + cross_axis_max,
@@ -379,7 +379,7 @@ impl<'a> ShapedText<'a> {
                 range.end = range.end.max(glyph.range.end);
             }
 
-            let pos = self.dir.consider_dir(
+            let pos = self.dir.axis().consider_axis(
                 Point::new,
                 offset,
                 cross_axis_min + shift - dir_offset.at(size),

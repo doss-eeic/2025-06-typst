@@ -35,6 +35,14 @@ impl Size {
             Axis::Y => self.y,
         }
     }
+
+    /// The length along the axis
+    pub fn axis_length_mut(&mut self, axis: Axis) -> &mut Abs {
+        match axis {
+            Axis::X => &mut self.x,
+            Axis::Y => &mut self.y,
+        }
+    }
 }
 
 impl Numeric for Size {
