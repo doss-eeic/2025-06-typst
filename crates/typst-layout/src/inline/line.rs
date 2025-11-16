@@ -618,19 +618,7 @@ pub fn commit(
     );
     let mut output = Frame::soft(size);
     output.set_baseline(cross_axis_min);
-    // if matches!(p.config.dir, Dir::LTR | Dir::RTL) {
-    //     output.set_baseline(top);
-    // } else {
-    //     output.set_baseline(right);
-    // }
 
-    // if let Some(marker) = &p.config.numbering_marker {
-    //     if matches!(p.config.dir, Dir::LTR | Dir::RTL) {
-    //         add_par_line_marker(&mut output, marker, engine, locator, top);
-    //     } else {
-    //         add_par_line_marker(&mut output, marker, engine, locator, right);
-    //     }
-    // }
     if let Some(marker) = &p.config.numbering_marker {
         add_par_line_marker(&mut output, marker, engine, locator, cross_axis_min);
     }
@@ -642,17 +630,6 @@ pub fn commit(
 
     // Construct the line's frame.
     for (offset, frame, _) in frames {
-        // let x = if matches!(p.config.dir, Dir::LTR | Dir::RTL) {
-        //     offset + p.config.align.position(remaining)
-        // } else {
-        //     right - frame.baseline()
-        // };
-        // let y = if matches!(p.config.dir, Dir::LTR | Dir::RTL) {
-        //     top - frame.baseline()
-        // } else {
-        //     offset + p.config.align.position(remaining)
-        // };
-        // output.push_frame(Point::new(x, y), frame);
         output.push_frame(
             p.config.dir.axis().consider_axis(
                 Point::new,
