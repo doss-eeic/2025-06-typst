@@ -139,8 +139,7 @@ impl Lexer<'_> {
         if self.mode == SyntaxMode::Markup && newlines >= 2 {
             SyntaxKind::Parbreak
         } else {
-            // SyntaxKind::Space
-            SyntaxKind::LineComment
+            SyntaxKind::Space
         }
     }
 
