@@ -546,7 +546,7 @@ impl<'a, 'b> Distributor<'a, 'b, '_, '_, '_> {
 
         // Starts from top for horizontal text directions.
         // Starts from right for vertical text directions.
-        let consider_axis = |total_offset: Abs| -> Abs {
+        let calc_offset = |total_offset: Abs| -> Abs {
             match self.axis {
                 Axis::X => total_offset,
                 Axis::Y => size.x - total_offset,
@@ -564,7 +564,7 @@ impl<'a, 'b> Distributor<'a, 'b, '_, '_, '_> {
         for item in self.items {
             match item {
                 Item::Tag(tag) => {
-                    let final_offset = consider_axis(offset + ruler.position(free));
+                    let final_offset = calc_offset(offset + ruler.position(free));
                     let pos =
                         self.axis.consider_axis(Point::new, Abs::zero(), final_offset);
                     output.push(pos, FrameItem::Tag(tag.clone()));
@@ -582,7 +582,7 @@ impl<'a, 'b> Distributor<'a, 'b, '_, '_, '_> {
                         let pos = self.axis.consider_axis(
                             Point::new,
                             flow_offset,
-                            consider_axis(offset),
+                            calc_offset(offset),
                         );
                         output.push_frame(pos, frame);
                     }
@@ -597,7 +597,7 @@ impl<'a, 'b> Distributor<'a, 'b, '_, '_, '_> {
                     let flow_offset = flow_alignment(align).position(
                         size.axis_length(self.axis) - frame.axis_length(self.axis),
                     );
-                    let cross_offset = consider_axis(offset + ruler.position(free));
+                    let cross_offset = calc_offset(offset + ruler.position(free));
                     let pos =
                         self.axis.consider_axis(Point::new, flow_offset, cross_offset);
                     offset += frame.axis_length(self.axis.other());
